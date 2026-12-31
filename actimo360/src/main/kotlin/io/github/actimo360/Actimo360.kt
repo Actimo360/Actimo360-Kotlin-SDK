@@ -19,6 +19,7 @@ public class Actimo360 internal constructor(private val config: SdkConfig) {
 
     /**
      * @param websiteUrl a website that the portal allows, such as `https://shop.com`.
+     *   `localhost` works too. The Actimo360 server addresses are refused.
      * @param environment the Actimo360 server to connect to.
      * @param debug writes logs and turns on `chrome://inspect`. Use it only while developing.
      */

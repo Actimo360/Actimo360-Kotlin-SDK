@@ -26,6 +26,25 @@ class SdkConfigTest {
     }
 
     @Test
+    fun `localhost is allowed`() {
+        assertEquals("http://localhost", websiteUrlFrom("http://localhost"))
+        assertEquals("https://localhost:3000", websiteUrlFrom("https://localhost:3000"))
+    }
+
+    @Test
+    fun `the Actimo360 servers are refused`() {
+        listOf(
+            "https://dash.actimo360.com",
+            "https://d-dash.actbee.xyz",
+            "http://DASH.actimo360.com:8080/page",
+            "https://d-dash.actbee.xyz./",
+        ).forEach { url ->
+            val error = assertThrows(url, IllegalArgumentException::class.java) { websiteUrlFrom(url) }
+            assertEquals("websiteUrl must be your own website, not an Actimo360 server", error.message)
+        }
+    }
+
+    @Test
     fun `messages are logged only while debugging`() {
         SdkConfig("https://shop.com", "https://example.com", debug = false).logDebug("hidden")
         SdkConfig("https://shop.com", "https://example.com", debug = true).logDebug("shown")
