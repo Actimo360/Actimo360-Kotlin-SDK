@@ -60,7 +60,7 @@ mavenPublishing {
     publishToMavenCentral(automaticRelease = true)
     signAllPublications()
     coordinates(
-        groupId = "io.github.Actimo360",
+        groupId = "io.github.actimo360",
         artifactId = "actimo360",
         version = project.findProperty("releaseVersion")?.toString() ?: "1.0.0"
     )
