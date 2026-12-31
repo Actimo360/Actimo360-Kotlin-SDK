@@ -1,0 +1,19 @@
+{
+  "branches": ["main"],
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/exec",
+      {
+        "publishCmd": "./gradlew :actimo360:publishToMavenCentral -PreleaseVersion=${nextRelease.version} --no-configuration-cache"
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "labels": false
+      }
+    ]
+  ]
+}
