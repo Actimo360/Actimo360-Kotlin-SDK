@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="actimo360_load_failed">The Help Center could not be opened. Check your internet connection.</string>
+    <string name="actimo360_try_again">Try again</string>
+    <string name="actimo360_webview_outdated">Update %1$s to open the Help Center.</string>
+    <string name="actimo360_update">Update</string>
+</resources>
