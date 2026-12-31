@@ -57,9 +57,13 @@ dependencies {
 }
 
 mavenPublishing {
-    publishToMavenCentral()
+    publishToMavenCentral(automaticRelease = true)
     signAllPublications()
-    coordinates("io.github.actimo360", "actimo360", "1.0.0")
+    coordinates(
+        groupId = "io.github.actimo360",
+        artifactId = "actimo360",
+        version = project.findProperty("releaseVersion")?.toString() ?: "1.0.0"
+    )
 
     pom {
         name = "Actimo360"
