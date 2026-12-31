@@ -2,11 +2,13 @@ package io.github.actimo360.helpcenter
 
 import android.app.Activity
 import android.app.Dialog
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.net.Uri
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.core.net.toUri
 import androidx.core.view.descendants
@@ -204,7 +206,20 @@ class HelpCenterTest {
         assertEquals("market://details?id=com.google.android.webview".toUri(), openedStorePage())
 
         ShadowWebView.setCurrentWebViewPackage(PackageInfo().apply { packageName = "com.android.chrome" })
+        helpCenter.unmount()
         assertEquals("market://details?id=com.android.chrome".toUri(), openedStorePage())
+    }
+
+    @Test
+    fun `the message names the app to update`() {
+        show()
+        assertEquals("Update Android System WebView to open the Help Center.", shownMessage())
+
+        val chrome = ApplicationInfo().apply { nonLocalizedLabel = "Chrome" }
+        ShadowWebView.setCurrentWebViewPackage(PackageInfo().apply { applicationInfo = chrome })
+        helpCenter.unmount()
+        show()
+        assertEquals("Update Chrome to open the Help Center.", shownMessage())
     }
 
     @Test
@@ -278,6 +293,9 @@ class HelpCenterTest {
         container.descendants.filterIsInstance<Button>().single().performClick()
         return shadowOf(activity.get()).nextStartedActivity.data
     }
+
+    private fun shownMessage() =
+        container.descendants.filterIsInstance<TextView>().single { it !is Button }.text.toString()
 
     private fun show() {
         helpCenter.mount(container).render()

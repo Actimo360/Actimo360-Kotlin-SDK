@@ -11,7 +11,7 @@ import androidx.annotation.StringRes
 @SuppressLint("ViewConstructor")
 internal class ErrorView(
     context: Context,
-    @StringRes message: Int,
+    message: CharSequence,
     @StringRes action: Int,
     onAction: () -> Unit,
 ) : LinearLayout(context) {
@@ -23,7 +23,7 @@ internal class ErrorView(
         setPadding(padding, padding, padding, padding)
 
         val messageView = TextView(context).apply {
-            setText(message)
+            text = message
             gravity = Gravity.CENTER
         }
         val actionButton = Button(context).apply {

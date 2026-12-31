@@ -14,7 +14,7 @@ public enum class HelpCenterError {
     /** No internet, a wrong id, or a website that the portal does not allow. */
     LOAD_FAILED,
 
-    /** Android System WebView is older than version 111. */
+    /** The phone's WebView app, Chrome or Android System WebView, is older than version 111. */
     WEBVIEW_OUTDATED,
 
     /** Android stopped the page, usually because of low memory. */

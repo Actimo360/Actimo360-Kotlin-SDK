@@ -71,16 +71,11 @@ internal class HelpCenterScreen(
     private fun showError(error: HelpCenterError) {
         closePage()
         val errorView = when (error) {
-            HelpCenterError.WEBVIEW_OUTDATED -> ErrorView(
-                context,
-                message = R.string.actimo360_webview_outdated,
-                action = R.string.actimo360_update,
-                onAction = ::openWebViewUpdate,
-            )
+            HelpCenterError.WEBVIEW_OUTDATED -> webViewOutdatedView()
 
             HelpCenterError.LOAD_FAILED, HelpCenterError.PAGE_CRASHED -> ErrorView(
                 context,
-                message = R.string.actimo360_load_failed,
+                message = context.getString(R.string.actimo360_load_failed),
                 action = R.string.actimo360_try_again,
                 onAction = ::loadPage,
             )
@@ -89,9 +84,16 @@ internal class HelpCenterScreen(
         onError(error)
     }
 
-    private fun openWebViewUpdate() {
-        val webViewPackage = WebViewCompat.getCurrentWebViewPackage(context)?.packageName
-            ?: "com.google.android.webview"
-        context.openInAnotherApp("market://details?id=$webViewPackage".toUri())
+    // The provider is Chrome on some phones and Android System WebView on others.
+    private fun webViewOutdatedView(): ErrorView {
+        val provider = WebViewCompat.getCurrentWebViewPackage(context)
+        val appName = provider?.applicationInfo?.loadLabel(context.packageManager) ?: "Android System WebView"
+        val packageName = provider?.packageName ?: "com.google.android.webview"
+        return ErrorView(
+            context,
+            message = context.getString(R.string.actimo360_webview_outdated, appName),
+            action = R.string.actimo360_update,
+            onAction = { context.openInAnotherApp("market://details?id=$packageName".toUri()) },
+        )
     }
 }
